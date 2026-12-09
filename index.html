@@ -1,1150 +1,464 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#142d27">
+<meta name="theme-color" content="#081a16">
 <title>The World of Aysu</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#142d27;
-  --bg2:#1b3930;
-  --green:#9dc9aa;
-  --mint:#c4e3ce;
-  --light:#e3f0e5;
-  --gold:#d8d6a8;
-  --text:#edf5ee;
-  --muted:#b7d0c0;
-  --glass:rgba(222,245,226,.055);
-  --line:rgba(220,242,224,.14);
-  --shadow:rgba(4,20,15,.25);
+  --bg:#081a16;--bg2:#0f2a23;--bg3:#153a30;
+  --jade:#8fd3a9;--mint:#cbf1d8;--sea:#5fb597;
+  --gold:#e9c87a;--gold2:#f7e6b3;--gold-deep:#c9a24f;
+  --text:#eef7f0;--muted:#a9c9b5;
+  --line:rgba(203,241,216,.14);--line-gold:rgba(233,200,122,.28);
+  --serif:'Cormorant Garamond',Georgia,serif;
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
-
 html,body{width:100%;min-height:100%}
-
 body{
-  font-family:'Vazirmatn',sans-serif;
-  color:var(--text);
-  background:var(--bg);
-  overflow:hidden;
-  user-select:none;
-  -webkit-tap-highlight-color:transparent;
+  font-family:'Vazirmatn',sans-serif;color:var(--text);background:var(--bg);
+  overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent;
+  -webkit-font-smoothing:antialiased;
 }
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
-button{font-family:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
-
-/* =================================
-   SOFT EMERALD BACKGROUND
-================================= */
-
+/* ── پس‌زمینه ── */
 #space{
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  isolation:isolate;
+  position:fixed;inset:0;overflow:hidden;isolation:isolate;
   background:
-    linear-gradient(155deg,
-      #19382e 0%,
-      #18352d 25%,
-      #16332b 52%,
-      #142f28 76%,
-      #122b25 100%);
+    radial-gradient(ellipse 70% 50% at 50% -10%,rgba(143,211,169,.16),transparent 70%),
+    radial-gradient(ellipse 60% 45% at 100% 100%,rgba(95,181,151,.12),transparent 70%),
+    linear-gradient(170deg,#0d2a23 0%,#0a211c 45%,#071814 100%);
 }
-
-#space::before{
-  content:"";
-  position:absolute;
-  inset:-15%;
-  z-index:0;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse 65% 55% at 12% 8%,
-      rgba(137,190,151,.14) 0%,
-      rgba(137,190,151,.055) 38%,
-      transparent 72%),
-    radial-gradient(ellipse 58% 60% at 88% 18%,
-      rgba(115,174,145,.105) 0%,
-      rgba(115,174,145,.035) 42%,
-      transparent 72%),
-    radial-gradient(ellipse 75% 55% at 48% 100%,
-      rgba(91,153,119,.12) 0%,
-      rgba(91,153,119,.035) 46%,
-      transparent 75%);
-  animation:emeraldBreath 28s ease-in-out infinite alternate;
-  will-change:transform;
-}
-
 #space::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  background:
-    linear-gradient(180deg,
-      rgba(9,27,21,.06),
-      transparent 30%,
-      rgba(8,25,19,.08) 100%);
-  box-shadow:inset 0 0 130px rgba(4,20,14,.12);
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  box-shadow:inset 0 0 160px rgba(2,12,9,.55);
 }
-
-@keyframes emeraldBreath{
-  0%{transform:translate3d(-1%,0,0) scale(1)}
-  50%{transform:translate3d(1%,1%,0) scale(1.035)}
-  100%{transform:translate3d(0,2%,0) scale(1.015)}
-}
-
 .ambient-light{
-  position:absolute;
-  width:42vw;
-  height:42vw;
-  min-width:260px;
-  min-height:260px;
-  border-radius:50%;
-  filter:blur(115px);
-  pointer-events:none;
-  opacity:.075;
-  will-change:transform;
-  z-index:0;
+  position:absolute;width:46vw;height:46vw;min-width:280px;min-height:280px;
+  border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;
 }
-
-.ambient-light.one{
-  background:#a6d9b0;
-  top:-22%;
-  left:-15%;
-  animation:lightDrift 30s ease-in-out infinite alternate;
-}
-
-.ambient-light.two{
-  background:#75b99a;
-  bottom:-25%;
-  right:-12%;
-  animation:lightDrift 34s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes lightDrift{
-  from{transform:translate3d(0,0,0) scale(.92)}
-  to{transform:translate3d(35px,28px,0) scale(1.13)}
-}
-
+.ambient-light.one{background:#8fd3a9;opacity:.09;top:-20%;left:-14%;animation:lightDrift 30s ease-in-out infinite alternate}
+.ambient-light.two{background:#e9c87a;opacity:.06;bottom:-25%;right:-12%;animation:lightDrift 36s ease-in-out infinite alternate-reverse}
+@keyframes lightDrift{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(40px,30px,0) scale(1.15)}}
 .background-texture{
-  position:absolute;
-  inset:0;
-  z-index:2;
-  opacity:.055;
-  pointer-events:none;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255,255,255,.025) 0px,
-      rgba(255,255,255,.025) 1px,
-      transparent 1px,
-      transparent 5px
-    );
-  mix-blend-mode:soft-light;
+  position:absolute;inset:0;z-index:1;opacity:.05;pointer-events:none;mix-blend-mode:soft-light;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 5px);
 }
-
-#stars{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:3;
-  pointer-events:none;
-}
-
-/* =================================
-   PARTICLES
-================================= */
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 
 .particle{
-  position:absolute;
-  z-index:4;
-  width:3px;
-  height:3px;
-  border-radius:50%;
-  background:#d9f0dc;
-  box-shadow:0 0 9px rgba(199,238,207,.5);
-  opacity:0;
-  pointer-events:none;
-  animation:particleFloat var(--duration) linear infinite;
-  animation-delay:var(--delay);
+  position:absolute;z-index:4;width:3px;height:3px;border-radius:50%;
+  background:var(--gold2);box-shadow:0 0 8px rgba(247,230,179,.7);
+  opacity:0;pointer-events:none;
+  animation:particleFloat var(--duration) linear infinite;animation-delay:var(--delay);
 }
-
+.particle:nth-child(odd){background:#d9f0dc;box-shadow:0 0 8px rgba(199,238,207,.6)}
 @keyframes particleFloat{
   0%{transform:translate3d(0,25px,0) scale(.5);opacity:0}
-  15%{opacity:.35}
-  80%{opacity:.2}
-  100%{transform:translate3d(15px,-110vh,0) scale(1);opacity:0}
+  15%{opacity:.5}80%{opacity:.25}
+  100%{transform:translate3d(18px,-110vh,0) scale(1);opacity:0}
 }
 
-/* =================================
-   APP
-================================= */
-
-#app{
-  position:relative;
-  z-index:5;
-  width:100%;
-  height:100dvh;
-}
-
+#app{position:relative;z-index:5;width:100%;height:100dvh}
 .brand-signature{
-  position:fixed;
-  z-index:30;
-  bottom:9px;
-  left:50%;
-  transform:translateX(-50%);
-  color:rgba(221,242,225,.34);
-  font-family:Arial,sans-serif;
-  font-size:8px;
-  font-weight:400;
-  letter-spacing:2.5px;
-  pointer-events:none;
-  opacity:.75;
+  position:fixed;z-index:30;bottom:max(9px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  color:rgba(233,200,122,.42);font-family:var(--serif);font-style:italic;
+  font-size:12px;letter-spacing:2.5px;pointer-events:none;
 }
 
-/* =================================
-   SCREENS
-================================= */
-
-.screen{
-  position:absolute;
-  inset:0;
-  display:none;
-  overflow:hidden;
-  animation:screenIn .8s cubic-bezier(.2,.8,.2,1) both;
-}
-
+.screen{position:absolute;inset:0;display:none;overflow:hidden;animation:screenIn .8s cubic-bezier(.2,.8,.2,1) both}
 .screen.active{display:block}
+@keyframes screenIn{from{opacity:0;transform:scale(1.02);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
 
-@keyframes screenIn{
-  from{opacity:0;transform:scale(1.018);filter:blur(4px)}
-  to{opacity:1;transform:scale(1);filter:blur(0)}
-}
-
-/* =================================
-   INTRO
-================================= */
-
-#intro{
-  display:none;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:25px;
-}
-
+/* ── اینترو ── */
+#intro{display:none;align-items:center;justify-content:center;text-align:center;padding:25px}
 #intro.active{display:flex}
-
-.intro-content{
-  width:min(650px,100%);
-  position:relative;
-  z-index:2;
+.intro-content{width:min(650px,100%);position:relative;z-index:2}
+.moon-wrap{width:190px;height:190px;margin:0 auto 26px;display:grid;place-items:center;position:relative}
+.moon-halo{
+  position:absolute;inset:-30px;border-radius:50%;
+  background:radial-gradient(circle,rgba(247,230,179,.18),rgba(143,211,169,.08) 45%,transparent 70%);
+  animation:haloPulse 6s ease-in-out infinite;
 }
-
-.moon-wrap{
-  width:155px;
-  height:155px;
-  margin:0 auto 30px;
-  display:grid;
-  place-items:center;
-  position:relative;
-}
-
+@keyframes haloPulse{0%,100%{transform:scale(.95);opacity:.8}50%{transform:scale(1.08);opacity:1}}
 .moon{
-  width:105px;
-  height:105px;
-  border-radius:50%;
-  position:relative;
-  background:
-    radial-gradient(circle at 32% 28%,
-      #f2f7e9,
-      #dcefe0 38%,
-      #a8d1b3 75%,
-      #79aa89);
-  box-shadow:
-    0 0 25px rgba(201,239,213,.19),
-    0 0 65px rgba(147,201,170,.13),
-    inset -12px -10px 20px rgba(53,107,72,.13);
+  width:110px;height:110px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 34% 30%,#fffdf3,#f3eccc 35%,#cfe3c8 68%,#8dbb9c 100%);
+  box-shadow:0 0 30px rgba(247,230,179,.3),0 0 90px rgba(143,211,169,.18),inset -14px -12px 26px rgba(70,120,90,.22);
   animation:moonFloat 5s ease-in-out infinite;
 }
-
-.moon::before,.moon::after{
-  content:"";
-  position:absolute;
-  border-radius:50%;
-  background:#a6cba9;
-  opacity:.25;
-}
-
-.moon::before{width:19px;height:19px;top:25px;left:23px}
-.moon::after{width:12px;height:12px;bottom:23px;right:24px}
-
-.moon-ring{
-  position:absolute;
-  width:150px;
-  height:150px;
-  border:1px solid rgba(197,232,205,.24);
-  border-radius:50%;
-  animation:ringRotate 22s linear infinite;
-}
-
+.moon::before,.moon::after{content:"";position:absolute;border-radius:50%;background:#a9c9a8;opacity:.3}
+.moon::before{width:20px;height:20px;top:26px;left:24px}
+.moon::after{width:12px;height:12px;bottom:24px;right:26px}
+.moon-ring{position:absolute;width:176px;height:176px;border:1px solid var(--line-gold);border-radius:50%;animation:ringRotate 22s linear infinite}
 .moon-ring::before{
-  content:"";
-  position:absolute;
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:#e4edcf;
-  box-shadow:0 0 12px #e4edcf;
-  top:18px;
-  left:24px;
+  content:"";position:absolute;width:7px;height:7px;border-radius:50%;
+  background:var(--gold2);box-shadow:0 0 14px var(--gold);top:14px;left:30px;
 }
-
-@keyframes moonFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-13px)}
-}
-
+.moon-ring.two{width:150px;height:150px;border-color:var(--line);animation-duration:34s;animation-direction:reverse}
+.moon-ring.two::before{width:4px;height:4px;background:#d9f0dc;box-shadow:0 0 10px #d9f0dc;top:auto;bottom:22px;right:18px;left:auto}
+@keyframes moonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes ringRotate{to{transform:rotate(360deg)}}
 
 .eyebrow{
-  font-size:10px;
-  letter-spacing:5px;
-  color:#c1dfc7;
-  direction:ltr;
-  margin-bottom:15px;
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:10px;letter-spacing:5px;color:var(--gold);direction:ltr;margin-bottom:14px;
 }
-
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:1px;background:var(--gold);opacity:.45}
 .intro-content h1{
-  font-size:clamp(36px,7vw,68px);
-  line-height:1.3;
-  letter-spacing:1px;
-  direction:ltr;
-  font-weight:800;
-  color:#edf5ee;
-  text-shadow:0 5px 35px rgba(168,215,181,.16);
+  font-size:clamp(22px,4vw,34px);line-height:1.2;letter-spacing:6px;direction:ltr;
+  font-weight:500;color:var(--mint);
 }
-
 .intro-content h1 span{
-  background:linear-gradient(100deg,#e1f1df,#b9ddc4,#e0edce);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+  display:block;font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(70px,15vw,130px);letter-spacing:0;line-height:1;margin-top:6px;
+  background:linear-gradient(100deg,#fff6d8 0%,var(--gold) 45%,#d9efd4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 30px rgba(233,200,122,.25));
 }
-
-.intro-content p{
-  color:#c2dccc;
-  font-size:14px;
-  margin:17px 0 30px;
-  font-weight:300;
-}
+.intro-content p{color:var(--muted);font-size:14px;margin:18px 0 32px;font-weight:300;line-height:2}
 
 .primary-btn{
-  position:relative;
-  overflow:hidden;
-  border:1px solid rgba(225,239,220,.55);
-  color:#244b38;
-  padding:14px 36px;
-  border-radius:50px;
-  background:linear-gradient(120deg,#e6f2e3,#c6e4cf,#d6eddb);
-  box-shadow:0 8px 30px rgba(165,212,176,.13);
+  position:relative;overflow:hidden;border:1px solid rgba(255,240,200,.6);
+  color:#2b2208;padding:15px 40px;border-radius:50px;font-size:13px;font-weight:800;
+  background:linear-gradient(120deg,#fff3cf,var(--gold) 55%,#e0b65c);
+  box-shadow:0 10px 34px rgba(233,200,122,.25),inset 0 1px 0 rgba(255,255,255,.6);
   transition:transform .35s ease,box-shadow .35s ease;
-  font-size:13px;
-  font-weight:800;
 }
-
 .primary-btn::before{
-  content:"";
-  position:absolute;
-  top:-100%;
-  left:-40%;
-  width:35%;
-  height:300%;
-  background:rgba(255,255,255,.4);
-  transform:rotate(25deg);
-  transition:.7s;
+  content:"";position:absolute;top:-100%;left:-40%;width:35%;height:300%;
+  background:rgba(255,255,255,.5);transform:rotate(25deg);transition:.7s;
 }
-
 .primary-btn:hover::before{left:120%}
-.primary-btn:hover{
-  transform:translateY(-4px);
-  box-shadow:0 12px 35px rgba(181,219,190,.25);
-}
+.primary-btn:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(233,200,122,.35)}
 
-/* =================================
-   WORLD
-================================= */
-
+/* ── دنیا ── */
 #world{perspective:1100px;isolation:isolate}
-
 .topbar{
-  position:absolute;
-  z-index:20;
-  top:22px;
-  left:25px;
-  right:25px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+  position:absolute;z-index:20;top:18px;left:20px;right:20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
 }
-
 .logo{
-  direction:ltr;
-  font-size:11px;
-  letter-spacing:3px;
-  color:#c4e2ca;
-  font-weight:600;
+  direction:ltr;font-family:var(--serif);font-size:16px;letter-spacing:3px;color:var(--mint);font-weight:500;
+  padding:8px 16px;border-radius:30px;border:1px solid var(--line);background:rgba(8,26,22,.4);backdrop-filter:blur(12px);
 }
-
-.logo span{color:#d8d6a8}
-
-.progress-wrap{width:min(190px,32vw)}
-
-.progress-label{
-  color:#b7d9c0;
-  font-size:10px;
-  margin-bottom:7px;
-  text-align:left;
+.logo span{color:var(--gold);font-style:italic}
+.progress-wrap{
+  width:min(220px,36vw);padding:9px 14px;border-radius:30px;
+  border:1px solid var(--line);background:rgba(8,26,22,.4);backdrop-filter:blur(12px);
 }
-
-.progress{
-  height:5px;
-  background:rgba(255,255,255,.09);
-  border-radius:20px;
-  overflow:hidden;
-}
-
+.progress-label{color:var(--muted);font-size:10px;margin-bottom:6px;text-align:center}
+.progress{height:5px;background:rgba(255,255,255,.08);border-radius:20px;overflow:hidden}
 .progress span{
-  display:block;
-  width:0;
-  height:100%;
-  background:linear-gradient(90deg,#a9d2b2,#e1e9c4);
-  box-shadow:0 0 10px rgba(166,217,180,.35);
-  border-radius:20px;
-  transition:width .8s cubic-bezier(.2,.8,.2,1);
+  display:block;width:0;height:100%;border-radius:20px;
+  background:linear-gradient(90deg,var(--jade),var(--gold));
+  box-shadow:0 0 10px rgba(233,200,122,.45);transition:width .8s cubic-bezier(.2,.8,.2,1);
 }
-
 #sound{
-  border:1px solid var(--line);
-  background:rgba(210,237,217,.055);
-  color:#d5ead9;
-  border-radius:30px;
-  padding:8px 14px;
-  font-size:10px;
-  backdrop-filter:blur(12px);
-  transition:.3s;
+  border:1px solid var(--line);background:rgba(8,26,22,.4);color:var(--mint);
+  border-radius:30px;padding:9px 14px;font-size:10px;backdrop-filter:blur(12px);transition:.3s;
 }
+#sound:hover{background:rgba(143,211,169,.14);border-color:rgba(203,241,216,.4)}
+#sound.on{border-color:var(--line-gold);color:var(--gold2)}
 
-#sound:hover{
-  background:rgba(197,233,207,.12);
-  border-color:rgba(195,226,199,.35);
-}
+.world-title{position:absolute;top:12.5%;width:100%;text-align:center;z-index:10;pointer-events:none}
+.world-title h2{font-size:clamp(24px,4vw,38px);font-weight:700;color:var(--mint);text-shadow:0 0 30px rgba(143,211,169,.25)}
+.world-title p{color:var(--muted);font-size:11px;margin-top:8px;font-weight:300}
 
-/* =================================
-   WORLD TITLE
-================================= */
+.world-scene{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:center;transition:transform .35s ease-out;pointer-events:none}
 
-.world-title{
-  position:absolute;
-  top:13%;
-  width:100%;
-  text-align:center;
-  z-index:10;
-  pointer-events:none;
-}
-
-.world-title h2{
-  font-size:clamp(24px,4vw,39px);
-  font-weight:700;
-  color:#e4f1e4;
-  text-shadow:0 0 25px rgba(183,220,190,.17);
-}
-
-.world-title p{
-  color:#afcfb8;
-  font-size:11px;
-  margin-top:9px;
-  font-weight:300;
-}
-
-/* =================================
-   CAMERA
-================================= */
-
-.world-scene{
-  position:absolute;
-  inset:0;
-  transform-style:preserve-3d;
-  transform-origin:center;
-  transition:transform .35s ease-out;
-  pointer-events:none;
-}
-
-/* =================================
-   CLOUDS
-================================= */
+.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.trail path{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:3 7;stroke-linecap:round;opacity:.3;vector-effect:non-scaling-stroke;animation:trailMove 12s linear infinite}
+@keyframes trailMove{to{stroke-dashoffset:-100}}
 
 .cloud{
-  position:absolute;
-  width:190px;
-  height:55px;
-  border-radius:100px;
-  background:rgba(208,239,216,.055);
-  filter:blur(17px);
-  animation:cloudMove 23s ease-in-out infinite alternate;
+  position:absolute;width:200px;height:56px;border-radius:100px;
+  background:rgba(203,241,216,.06);filter:blur(18px);
+  animation:cloudMove 24s ease-in-out infinite alternate;
 }
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.cloud::before{width:95px;height:68px;top:-26px;left:36px}
+.cloud::after{width:78px;height:56px;top:-12px;right:26px}
+.cloud.one{top:30%;left:4%}
+.cloud.two{top:58%;right:3%;animation-delay:-8s}
+.cloud.three{top:78%;left:36%;animation-delay:-13s}
+@keyframes cloudMove{from{transform:translateX(-20px)}to{transform:translateX(85px) translateY(-18px)}}
 
-.cloud::before,.cloud::after{
-  content:"";
-  position:absolute;
-  border-radius:50%;
-  background:inherit;
-}
-
-.cloud::before{width:90px;height:65px;top:-25px;left:35px}
-.cloud::after{width:75px;height:55px;top:-12px;right:25px}
-
-.cloud.one{top:32%;left:4%}
-.cloud.two{top:56%;right:3%;animation-delay:-8s}
-.cloud.three{top:75%;left:38%;animation-delay:-13s}
-
-@keyframes cloudMove{
-  from{transform:translateX(-20px)}
-  to{transform:translateX(85px) translateY(-18px)}
-}
-
-/* =================================
-   ISLANDS
-================================= */
-
+/* ── جزیره‌ها ── */
 .island{
-  position:absolute;
-  width:170px;
-  height:165px;
-  transform-style:preserve-3d;
-  cursor:pointer;
-  pointer-events:auto;
-  z-index:5;
-  animation:islandFloat 6s ease-in-out infinite;
-  transition:filter .35s;
+  position:absolute;width:170px;height:170px;transform-style:preserve-3d;
+  cursor:pointer;pointer-events:auto;z-index:5;
+  animation:islandFloat 6s ease-in-out infinite;transition:filter .35s;
 }
-
-.island:nth-child(2){animation-delay:-2s}
-.island:nth-child(3){animation-delay:-4s}
-.island:nth-child(4){animation-delay:-1s}
-
-@keyframes islandFloat{
-  0%,100%{translate:0 0}
-  50%{translate:0 -17px}
-}
-
-.island:hover{filter:brightness(1.09)}
-.island:not(.locked):hover .island-platform{transform:scale(1.06) rotateX(5deg)}
+.island:nth-of-type(2){animation-delay:-2s}
+.island:nth-of-type(3){animation-delay:-4s}
+.island:nth-of-type(4){animation-delay:-1s}
+@keyframes islandFloat{0%,100%{translate:0 0}50%{translate:0 -16px}}
+.island:not(.locked):hover{filter:brightness(1.1)}
+.island:not(.locked):hover .island-platform{transform:scale(1.06)}
 
 .island-platform{
-  position:absolute;
-  left:5px;
-  top:65px;
-  width:160px;
-  height:55px;
-  border-radius:50%;
-  background:
-    radial-gradient(ellipse at 50% 35%,
-      #d5efdc,
-      #a8d2b2 48%,
-      #719f80 85%);
-  box-shadow:
-    0 0 25px rgba(167,214,178,.17),
-    inset 0 4px 10px rgba(228,241,226,.4);
+  position:absolute;left:5px;top:66px;width:160px;height:56px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 30%,#d6f2dd 0%,#9fd1ae 40%,#5f9a76 80%,#4a7d60 100%);
+  box-shadow:0 0 30px rgba(143,211,169,.2),inset 0 4px 10px rgba(238,247,240,.45),inset 0 -6px 12px rgba(40,80,60,.35);
   transition:transform .4s;
-  transform-style:preserve-3d;
 }
-
+.island-platform::after{
+  content:"";position:absolute;left:18%;top:18%;width:64%;height:50%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,255,255,.18),transparent 70%);
+}
 .island-rock{
-  position:absolute;
-  top:91px;
-  left:22px;
-  width:125px;
-  height:66px;
-  background:linear-gradient(150deg,#789f83,#496e58 70%,#304c3d);
-  clip-path:polygon(0 0,100% 0,84% 47%,67% 77%,48% 100%,27% 75%,12% 40%);
-  filter:drop-shadow(0 14px 10px rgba(0,0,0,.28));
+  position:absolute;top:92px;left:22px;width:126px;height:70px;
+  background:linear-gradient(155deg,#6f9a7e 0%,#3f6650 45%,#243f32 100%);
+  clip-path:polygon(0 0,100% 0,86% 45%,70% 78%,50% 100%,28% 76%,12% 42%);
+  filter:drop-shadow(0 16px 12px rgba(0,0,0,.35));
 }
-
-.island-bottom{
-  position:absolute;
-  top:139px;
-  left:53px;
-  width:64px;
-  height:9px;
-  border-radius:50%;
-  background:rgba(0,0,0,.2);
-  filter:blur(8px);
+.island-rock::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 40%,rgba(0,0,0,.25) 100%),
+    repeating-linear-gradient(170deg,transparent 0 9px,rgba(0,0,0,.08) 9px 10px);
 }
+.island-bottom{position:absolute;top:150px;left:50px;width:70px;height:10px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(8px)}
 
-.island-light{
-  position:absolute;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  top:83px;
-  left:80px;
-  background:#f0f7d8;
-  box-shadow:0 0 10px 4px rgba(220,244,198,.4),0 0 25px 9px rgba(167,214,178,.15);
+.lantern{position:absolute;left:78px;top:60px;width:14px;height:34px;z-index:6}
+.lantern::before{
+  content:"";position:absolute;left:6px;top:10px;width:2px;height:24px;
+  background:linear-gradient(#b89a5a,#5a4a2a);
+}
+.lantern i{
+  position:absolute;left:2px;top:0;width:10px;height:12px;border-radius:3px 3px 4px 4px;
+  background:radial-gradient(circle at 50% 50%,#fff6d0,var(--gold) 60%,#b88a3a);
+  box-shadow:0 0 10px 3px rgba(247,230,179,.55),0 0 28px 10px rgba(233,200,122,.22);
   animation:lightPulse 3.5s ease-in-out infinite;
 }
+@keyframes lightPulse{0%,100%{opacity:.75;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
 
-@keyframes lightPulse{
-  0%,100%{opacity:.65;transform:scale(.8)}
-  50%{opacity:1;transform:scale(1.3)}
+.tree{position:absolute;top:38px;width:28px;height:40px;z-index:5}
+.tree.left{left:34px}.tree.right{right:34px}
+.tree::before,.tree::after{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);
+  border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:18px solid #5fa37c;
 }
+.tree::before{top:0}
+.tree::after{top:11px;border-left-width:14px;border-right-width:14px;border-bottom:20px solid #477f5f}
+.tree i{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:4px;height:10px;background:#5c4630;border-radius:1px}
 
-.island-label{
-  position:absolute;
-  top:15px;
-  width:100%;
-  text-align:center;
-  color:#e5f2e6;
-  font-size:12px;
-  font-weight:500;
-  text-shadow:0 2px 12px rgba(185,220,190,.35);
-}
-
-.island-number{
-  position:absolute;
-  top:120px;
-  width:100%;
-  text-align:center;
-  font-size:9px;
-  letter-spacing:2px;
-  color:#d0ead5;
-  direction:ltr;
-}
-
-.island.locked{filter:grayscale(.55) brightness(.7)}
-.island.locked .island-light{opacity:.3;box-shadow:none}
-
-.lock-icon{
-  position:absolute;
-  z-index:8;
-  top:75px;
-  left:76px;
-  width:17px;
-  height:18px;
-  border:2px solid #d5e8d0;
-  border-radius:4px;
-  opacity:.8;
-}
-
-.lock-icon::before{
-  content:"";
-  position:absolute;
-  width:8px;
-  height:8px;
-  border:2px solid #d5e8d0;
-  border-bottom:0;
-  border-radius:8px 8px 0 0;
-  top:-9px;
-  left:2px;
-}
-
-/* PLANTS */
-
-.plant{
-  position:absolute;
-  top:62px;
-  width:25px;
-  height:25px;
-  z-index:4;
-}
-
-.plant.left{left:28px}
-.plant.right{right:28px;transform:scaleX(-1)}
-
-.plant i{
-  position:absolute;
-  bottom:0;
-  left:10px;
-  width:7px;
-  height:20px;
-  border-radius:100% 0 100% 0;
-  background:linear-gradient(#c0e0b0,#729f7c);
-  transform:rotate(-25deg);
-}
-
+.plant{position:absolute;top:66px;width:25px;height:25px;z-index:4}
+.plant.left{left:22px}.plant.right{right:22px;transform:scaleX(-1)}
+.plant i{position:absolute;bottom:0;left:10px;width:7px;height:20px;border-radius:100% 0 100% 0;background:linear-gradient(#c6e6b6,#6f9f7c);transform:rotate(-25deg)}
 .plant i:nth-child(2){left:3px;height:14px;transform:rotate(-55deg)}
 .plant i:nth-child(3){left:15px;height:16px;transform:rotate(25deg) scaleX(-1)}
 
-/* ISLAND POSITIONS */
-
-#island1{left:calc(50% - 85px);top:33%}
-#island2{left:calc(22% - 85px);top:51%}
-#island3{right:calc(22% - 85px);top:51%}
-#island4{left:calc(50% - 85px);top:71%;scale:.88}
-
-.world-hint{
-  position:absolute;
-  bottom:24px;
-  width:100%;
-  text-align:center;
-  color:#abcdb4;
-  font-size:10px;
-  z-index:10;
-  letter-spacing:.3px;
+.island-label{
+  position:absolute;top:4px;left:50%;transform:translateX(-50%);
+  white-space:nowrap;padding:5px 13px;border-radius:30px;
+  color:var(--mint);font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:rgba(8,26,22,.55);backdrop-filter:blur(8px);
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
 }
+.island-number{
+  position:absolute;top:128px;width:100%;text-align:center;
+  font-family:var(--serif);font-style:italic;font-size:12px;letter-spacing:3px;color:var(--gold);direction:ltr;
+}
+.island.locked{filter:grayscale(.6) brightness(.6)}
+.island.locked .lantern i{opacity:.25;box-shadow:none;animation:none}
+.island.locked .island-label{color:var(--muted)}
+.lock-icon{
+  position:absolute;z-index:8;top:76px;left:68px;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(238,247,240,.4);
+  background:rgba(8,26,22,.7);color:#dfeee2;box-shadow:0 6px 16px rgba(0,0,0,.35);
+}
+.lock-icon svg{width:15px;height:15px}
+.done-badge{
+  position:absolute;z-index:8;top:0;right:8px;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;background:linear-gradient(135deg,#fff3cf,var(--gold));
+  color:#3a2c08;box-shadow:0 0 14px rgba(233,200,122,.5);animation:badgePop .5s cubic-bezier(.2,1.4,.4,1) both;
+}
+.done-badge svg{width:12px;height:12px}
+@keyframes badgePop{from{transform:scale(0)}to{transform:scale(1)}}
 
-/* =================================
-   PANEL
-================================= */
+#island1{left:calc(50% - 85px);top:32%}
+#island2{left:calc(22% - 85px);top:50%}
+#island3{right:calc(22% - 85px);top:50%}
+#island4{left:calc(50% - 85px);top:70%;scale:.88}
 
+.world-hint{position:absolute;bottom:26px;width:100%;text-align:center;color:var(--muted);font-size:10px;z-index:10;letter-spacing:.3px}
+
+/* ── پنل ── */
 #panel{
-  position:fixed;
-  inset:0;
-  z-index:50;
-  display:none;
-  justify-content:center;
-  align-items:center;
-  padding:18px;
-  background:rgba(8,25,18,.67);
-  backdrop-filter:blur(17px);
-  -webkit-backdrop-filter:blur(17px);
+  position:fixed;inset:0;z-index:50;display:none;justify-content:center;align-items:center;padding:18px;
+  background:rgba(4,16,12,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
 }
-
-#panel.show{
-  display:flex;
-  animation:overlayIn .35s ease both;
-}
-
+#panel.show{display:flex;animation:overlayIn .35s ease both}
 @keyframes overlayIn{from{opacity:0}to{opacity:1}}
-
 .panel-card{
-  position:relative;
-  width:min(560px,100%);
-  max-height:87dvh;
-  overflow:auto;
-  scrollbar-width:thin;
-  scrollbar-color:#91bea0 transparent;
-  border:1px solid rgba(197,238,203,.22);
-  border-radius:27px;
-  padding:32px;
+  position:relative;width:min(560px,100%);max-height:87dvh;overflow:auto;
+  scrollbar-width:thin;scrollbar-color:#8fd3a9 transparent;
+  border:1px solid rgba(203,241,216,.18);border-radius:28px;padding:34px 32px 30px;
   background:
-    radial-gradient(ellipse at 50% 0%,rgba(154,205,163,.10),transparent 65%),
-    linear-gradient(145deg,rgba(39,77,57,.97),rgba(24,55,42,.98) 75%);
-  box-shadow:0 30px 90px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);
-  text-align:center;
-  animation:panelPop .55s cubic-bezier(.16,1,.3,1) both;
+    radial-gradient(ellipse 80% 40% at 50% 0%,rgba(233,200,122,.10),transparent 70%),
+    linear-gradient(160deg,rgba(21,58,48,.97),rgba(12,36,29,.98) 70%);
+  box-shadow:0 30px 90px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+  text-align:center;animation:panelPop .55s cubic-bezier(.16,1,.3,1) both;
 }
-
-@keyframes panelPop{
-  from{opacity:0;transform:translateY(30px) scale(.94);filter:blur(5px)}
-  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.panel-card::before{
+  content:"";position:absolute;top:0;left:15%;right:15%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6;
 }
-
+@keyframes panelPop{from{opacity:0;transform:translateY(30px) scale(.94);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
 .close{
-  position:absolute;
-  top:14px;
-  left:15px;
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  border:1px solid rgba(215,237,218,.2);
-  background:rgba(255,255,255,.045);
-  color:#e3f0e2;
-  font-size:15px;
-  transition:.3s;
+  position:absolute;top:14px;left:15px;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mint);font-size:16px;transition:.3s;
 }
-
 .close:hover{transform:rotate(90deg);background:rgba(255,255,255,.12)}
-
-.panel-level{
-  color:#c4dfb9;
-  font-size:10px;
-  letter-spacing:4px;
-  direction:ltr;
-  margin:5px 0 10px;
-}
-
-.panel-card h2{
-  font-size:23px;
-  color:#e0efdc;
-  margin:8px 0 15px;
-  font-weight:700;
-}
-
-.panel-card p{
-  color:#c4ddcb;
-  line-height:2.2;
-  font-size:13px;
-  font-weight:300;
-}
-
+.panel-level{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;letter-spacing:4px;direction:ltr;margin:4px 0 8px}
+.panel-card h2{font-size:23px;color:var(--mint);margin:6px 0 14px;font-weight:700}
+.panel-card p{color:var(--muted);line-height:2.2;font-size:13px;font-weight:300}
 .small-btn{
-  border:1px solid rgba(181,224,190,.4);
-  color:#e8f4e8;
-  background:rgba(155,201,166,.09);
-  border-radius:30px;
-  padding:11px 26px;
-  margin-top:22px;
-  font-size:12px;
-  transition:.3s;
+  border:1px solid rgba(233,200,122,.45);color:var(--gold2);background:rgba(233,200,122,.08);
+  border-radius:30px;padding:11px 28px;margin-top:22px;font-size:12px;font-weight:600;transition:.3s;
 }
+.small-btn:hover{background:rgba(233,200,122,.18);transform:translateY(-3px);box-shadow:0 8px 25px rgba(233,200,122,.15)}
 
-.small-btn:hover{
-  background:rgba(165,218,176,.2);
-  transform:translateY(-3px);
-  box-shadow:0 8px 25px rgba(168,217,175,.12);
-}
-
-/* =================================
-   LETTER
-================================= */
-
+/* ── نامه ── */
 .type-text{
-  min-height:125px;
-  text-align:center;
-  line-height:2.5;
-  color:#e2eee1;
-  font-size:13px;
-  padding:10px 4px;
+  min-height:130px;text-align:center;line-height:2.5;color:#e6f1e5;font-size:13px;padding:12px 6px;
+  border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin-top:6px;
 }
-
-.type-text::after{
-  content:"";
-  display:inline-block;
-  width:2px;
-  height:16px;
-  margin-right:4px;
-  vertical-align:middle;
-  background:#c4e4b8;
-  animation:cursor .8s steps(2) infinite;
-}
-
+.type-text::after{content:"";display:inline-block;width:2px;height:16px;margin-right:4px;vertical-align:middle;background:var(--gold);animation:cursor .8s steps(2) infinite}
 @keyframes cursor{50%{opacity:0}}
 
-/* =================================
-   HEART GAME
-================================= */
-
+/* ── بازی قلب ── */
 .heart-game{
-  position:relative;
-  height:260px;
-  border:1px solid rgba(197,238,203,.18);
-  border-radius:22px;
-  overflow:hidden;
-  margin-top:20px;
+  position:relative;height:260px;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:18px;
   background:
-    radial-gradient(circle at 50% 50%,rgba(143,195,150,.10),transparent 75%),
-    linear-gradient(145deg,#294e3b,#1b3c2d);
+    radial-gradient(circle at 30% 30%,rgba(143,211,169,.12),transparent 50%),
+    radial-gradient(circle at 75% 70%,rgba(233,200,122,.08),transparent 50%),
+    linear-gradient(145deg,#1b4536,#0f2d24);
 }
-
 .heart-game::before,.heart-game::after{
-  content:"";
-  position:absolute;
-  width:180px;
-  height:180px;
-  border:1px solid rgba(184,229,190,.1);
-  border-radius:50%;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  pointer-events:none;
+  content:"";position:absolute;width:190px;height:190px;border:1px solid var(--line);border-radius:50%;
+  left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
 }
-
-.heart-game::after{width:120px;height:120px}
-
-.hidden-heart{
-  position:absolute;
-  width:35px;
-  height:35px;
-  border:0;
-  background:transparent;
-  z-index:2;
-  transition:.35s;
-}
-
+.heart-game::after{width:120px;height:120px;border-color:var(--line-gold)}
+.hidden-heart{position:absolute;width:36px;height:36px;border:0;background:transparent;z-index:2;transition:.35s}
 .heart-shape{
-  display:block;
-  width:19px;
-  height:19px;
-  background:#a9dfb1;
-  position:absolute;
-  top:8px;
-  left:8px;
-  transform:rotate(-45deg);
-  filter:drop-shadow(0 0 7px rgba(180,235,185,.45));
-  transition:.3s;
+  display:block;width:19px;height:19px;background:#8fd3a9;position:absolute;top:8px;left:8px;
+  transform:rotate(-45deg);opacity:.32;transition:.3s;
 }
-
-.heart-shape::before,.heart-shape::after{
-  content:"";
-  position:absolute;
-  width:19px;
-  height:19px;
-  border-radius:50%;
-  background:inherit;
-}
-
-.heart-shape::before{top:-10px;left:0}
-.heart-shape::after{left:10px;top:0}
-
-.hidden-heart:hover .heart-shape{transform:rotate(-45deg) scale(1.4)}
-.hidden-heart.found .heart-shape{
-  background:#e0efc5;
-  filter:drop-shadow(0 0 12px rgba(225,243,190,.7));
-  transform:rotate(-45deg) scale(1.3);
-}
-
+.heart-shape::before,.heart-shape::after{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:inherit}
+.heart-shape::before{top:-10px;left:0}.heart-shape::after{left:10px;top:0}
+.hidden-heart:hover .heart-shape{opacity:1;transform:rotate(-45deg) scale(1.35);filter:drop-shadow(0 0 8px rgba(143,211,169,.6))}
+.hidden-heart.found .heart-shape{background:var(--gold);opacity:1;filter:drop-shadow(0 0 12px rgba(233,200,122,.8));transform:rotate(-45deg) scale(1.3)}
 .hidden-heart.found{animation:foundPop .4s ease both}
-
 @keyframes foundPop{50%{transform:scale(1.5)}}
+.score{color:var(--gold2);margin-top:12px;font-size:12px}
 
-.score{color:#c7e4b8;margin-top:12px;font-size:12px}
-
-/* =================================
-   GALLERY
-================================= */
-
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:20px;
-}
-
+/* ── گالری ── */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .gallery-item{
-  position:relative;
-  overflow:hidden;
-  border-radius:17px;
-  border:1px solid rgba(181,231,190,.25);
-  background:#263e30;
-  height:160px;
+  position:relative;overflow:hidden;border-radius:17px;border:1px solid var(--line);height:160px;
+  background:linear-gradient(145deg,#1d4a39,#102e25);display:grid;place-items:center;
 }
-
+.gallery-item .ph{font-family:var(--serif);font-style:italic;color:rgba(233,200,122,.5);font-size:22px;letter-spacing:2px;direction:ltr}
 .gallery img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  cursor:pointer;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;
   transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .4s;
 }
-
 .gallery-item:hover img{transform:scale(1.09);filter:brightness(1.08)}
-
-.gallery-item::after{
-  content:"";
-  position:absolute;
-  inset:50% 0 0;
-  background:linear-gradient(transparent,rgba(8,28,18,.28));
-  pointer-events:none;
-}
-
-/* =================================
-   LIGHTBOX
-================================= */
+.gallery-item::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(4,16,12,.4));pointer-events:none}
 
 #lightbox{
-  position:fixed;
-  z-index:100;
-  inset:0;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  background:rgba(8,22,15,.94);
-  backdrop-filter:blur(12px);
-  padding:20px;
+  position:fixed;z-index:100;inset:0;display:none;align-items:center;justify-content:center;
+  background:rgba(4,14,10,.94);backdrop-filter:blur(12px);padding:20px;
 }
-
 #lightbox.show{display:flex;animation:overlayIn .3s ease both}
+#lightbox img{max-width:95%;max-height:85%;object-fit:contain;border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.5);animation:photoIn .4s ease both}
+@keyframes photoIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
 
-#lightbox img{
-  max-width:95%;
-  max-height:85%;
-  object-fit:contain;
-  border-radius:18px;
-  box-shadow:0 20px 70px rgba(0,0,0,.35);
-  animation:photoIn .4s ease both;
-}
-
-@keyframes photoIn{
-  from{opacity:0;transform:scale(.93)}
-  to{opacity:1;transform:scale(1)}
-}
-
-/* =================================
-   FINAL CHEST
-================================= */
-
+/* ── صندوق ── */
 .chest{
-  width:115px;
-  height:105px;
-  display:block;
-  margin:25px auto;
-  position:relative;
-  cursor:pointer;
-  filter:drop-shadow(0 12px 22px rgba(0,0,0,.25));
-  transition:.4s;
-  animation:chestFloat 4s ease-in-out infinite;
+  width:120px;height:110px;display:block;margin:26px auto;position:relative;cursor:pointer;
+  filter:drop-shadow(0 14px 24px rgba(0,0,0,.4));transition:.4s;animation:chestFloat 4s ease-in-out infinite;
 }
-
-.chest:hover{transform:translateY(-8px) scale(1.08)}
-
-@keyframes chestFloat{
-  0%,100%{translate:0 0}
-  50%{translate:0 -10px}
-}
-
+.chest:hover{transform:translateY(-8px) scale(1.06)}
+@keyframes chestFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
 .chest-lid{
-  position:absolute;
-  top:12px;
-  left:9px;
-  width:97px;
-  height:35px;
-  border:2px solid #d7d09a;
-  border-radius:15px 15px 4px 4px;
-  background:linear-gradient(135deg,#d9d19a,#a88e54);
-  transform-origin:bottom center;
-  transition:.6s cubic-bezier(.2,.8,.2,1);
-  z-index:3;
+  position:absolute;top:12px;left:9px;width:102px;height:36px;border:2px solid var(--gold2);
+  border-radius:16px 16px 4px 4px;background:linear-gradient(135deg,#8c6a3c,#5a4224);
+  transform-origin:bottom center;transition:.6s cubic-bezier(.2,.8,.2,1);z-index:3;overflow:hidden;
 }
-
+.chest-lid::before{content:"";position:absolute;top:0;bottom:0;left:42px;width:16px;background:linear-gradient(var(--gold2),var(--gold-deep))}
 .chest-body{
-  position:absolute;
-  top:45px;
-  left:9px;
-  width:97px;
-  height:52px;
-  border:2px solid #d7c88b;
-  border-radius:4px 4px 13px 13px;
-  background:linear-gradient(140deg,#9b7845,#6f5735);
-  overflow:hidden;
+  position:absolute;top:46px;left:9px;width:102px;height:54px;border:2px solid var(--gold2);
+  border-radius:4px 4px 14px 14px;background:linear-gradient(140deg,#8c6a3c,#4e3920);overflow:hidden;
 }
-
-.chest-body::before{
-  content:"";
-  position:absolute;
-  top:0;
-  bottom:0;
-  left:40px;
-  width:13px;
-  background:#d8c38b;
-}
-
+.chest-body::before{content:"";position:absolute;top:0;bottom:0;left:42px;width:16px;background:linear-gradient(var(--gold2),var(--gold-deep))}
 .chest-lock{
-  position:absolute;
-  z-index:5;
-  top:45px;
-  left:48px;
-  width:20px;
-  height:25px;
-  border:2px solid #efe1aa;
-  border-radius:5px;
-  background:#9b8052;
-  transition:.3s;
+  position:absolute;z-index:5;top:44px;left:50px;width:20px;height:26px;border:2px solid #fff3cf;
+  border-radius:5px;background:var(--gold-deep);transition:.3s;
 }
-
-.chest-lock::before{
-  content:"";
-  position:absolute;
-  top:-11px;
-  left:3px;
-  width:10px;
-  height:11px;
-  border:2px solid #efe1aa;
-  border-bottom:0;
-  border-radius:10px 10px 0 0;
-}
-
-.chest.opened .chest-lid{transform:translateY(-22px) rotate(-18deg)}
+.chest-lock::before{content:"";position:absolute;top:-11px;left:3px;width:10px;height:11px;border:2px solid #fff3cf;border-bottom:0;border-radius:10px 10px 0 0}
+.chest.opened .chest-lid{transform:translateY(-24px) rotate(-20deg)}
 .chest.opened .chest-lock{opacity:0;transform:translateY(10px)}
-
-.chest-rays{
-  position:absolute;
-  inset:-25px;
-  background:radial-gradient(circle,rgba(230,243,190,.2),transparent 70%);
-  opacity:0;
-  transition:.5s;
-}
-
-.chest.opened .chest-rays{opacity:1}
+.chest-rays{position:absolute;inset:-30px;background:radial-gradient(circle,rgba(247,230,179,.35),transparent 70%);opacity:0;transition:.5s}
+.chest.opened .chest-rays{opacity:1;animation:haloPulse 3s ease-in-out infinite}
+.spark{position:absolute;color:var(--gold2);pointer-events:none;font-size:14px;animation:sparkFly 1.4s ease-out forwards;z-index:9}
+@keyframes sparkFly{to{transform:translate(var(--sx),var(--sy)) scale(.3);opacity:0}}
 
 .final-message{
-  display:none;
-  padding:20px;
-  border:1px solid rgba(212,239,190,.25);
-  background:rgba(212,239,190,.045);
-  border-radius:18px;
-  margin-top:18px;
-  animation:messageIn .7s ease both;
+  display:none;padding:22px;border:1px solid var(--line-gold);
+  background:rgba(233,200,122,.05);border-radius:18px;margin-top:18px;animation:messageIn .7s ease both;
 }
-
 .final-message.show{display:block}
+@keyframes messageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.final-message h2{color:var(--gold2);font-size:21px;margin-bottom:8px}
 
-@keyframes messageIn{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.final-message h2{color:#e4efc6;font-size:20px}
-
-/* =================================
-   MOBILE
-================================= */
-
+/* ── موبایل ── */
 @media(max-width:600px){
-  .topbar{top:15px;left:12px;right:12px;gap:7px}
-  .logo{font-size:9px;letter-spacing:1px}
+  .topbar{top:12px;left:10px;right:10px;gap:6px}
+  .logo{font-size:12px;letter-spacing:1.5px;padding:7px 11px}
   #sound{font-size:9px;padding:7px 10px;white-space:nowrap}
-  .progress-wrap{width:100px}
+  .progress-wrap{width:110px;padding:7px 10px}
   .progress-label{font-size:9px}
-  .world-title{top:16%}
+  .world-title{top:15%}
   .world-title h2{font-size:24px}
   .world-title p{font-size:10px}
   .island{scale:.78}
-  #island1{left:calc(50% - 66px);top:33%}
-  #island2{left:0%;top:51%}
-  #island3{right:0%;top:51%}
-  #island4{left:calc(50% - 66px);top:72%;scale:.72}
-  .world-hint{bottom:17px;font-size:9px}
-  .panel-card{padding:29px 18px 24px;max-height:88dvh;border-radius:23px}
+  #island1{left:calc(50% - 66px);top:32%}
+  #island2{left:0%;top:50%}
+  #island3{right:0%;top:50%}
+  #island4{left:calc(50% - 66px);top:71%;scale:.72}
+  .world-hint{bottom:18px;font-size:9px}
+  .panel-card{padding:30px 18px 24px;max-height:88dvh;border-radius:23px}
   .panel-card h2{font-size:21px}
   .panel-card p{font-size:12px}
   .gallery-item{height:130px}
   .type-text{font-size:12px}
   .heart-game{height:235px}
-  .brand-signature{bottom:5px;font-size:7px}
+  .moon-wrap{width:160px;height:160px}
+  .moon{width:95px;height:95px}
+  .moon-ring{width:150px;height:150px}
+  .moon-ring.two{width:126px;height:126px}
 }
-
 @media(max-height:700px){
-  .world-title{top:12%}
-  #island1{top:27%}
-  #island2,#island3{top:46%}
-  #island4{top:67%}
+  .world-title{top:11%}
+  #island1{top:26%}
+  #island2,#island3{top:45%}
+  #island4{top:66%}
   .world-hint{bottom:12px}
 }
-
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-  }
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
-
 <body>
 
 <div id="space">
@@ -1156,44 +470,28 @@ button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 
 <div id="app">
 
-  <!-- INTRO -->
-
   <section id="intro" class="screen active">
     <div class="intro-content">
       <div class="moon-wrap">
+        <div class="moon-halo"></div>
         <div class="moon-ring"></div>
+        <div class="moon-ring two"></div>
         <div class="moon"></div>
       </div>
-
       <div class="eyebrow">A WORLD MADE FOR YOU</div>
-
-      <h1>
-        THE WORLD OF<br>
-        <span>Aysu</span>
-      </h1>
-
+      <h1>THE WORLD OF<span>Aysu</span></h1>
       <p>یک ماجراجویی کوچک، برای خاص‌ترین آدم دنیا...</p>
-
-      <button class="primary-btn" onclick="startGame()">
-        ورود به دنیای من
-      </button>
+      <button class="primary-btn" onclick="startGame()">ورود به دنیای من ✦</button>
     </div>
   </section>
 
-  <!-- WORLD -->
-
   <section id="world" class="screen">
-
     <div class="topbar">
-      <div class="logo">AYSU <span>WORLD</span></div>
-
+      <div class="logo">AYSU <span>World</span></div>
       <div class="progress-wrap">
         <div class="progress-label" id="progressText">۰ از ۴ مرحله</div>
-        <div class="progress">
-          <span id="progressBar"></span>
-        </div>
+        <div class="progress"><span id="progressBar"></span></div>
       </div>
-
       <button id="sound" onclick="toggleSound()">♫ صدا: خاموش</button>
     </div>
 
@@ -1203,261 +501,183 @@ button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
     </div>
 
     <div class="world-scene" id="scene">
+      <svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M50 44 Q 32 47 22 62 Q 32 78 50 82 Q 68 78 78 62 Q 68 47 50 44"/>
+      </svg>
 
       <div class="cloud one"></div>
       <div class="cloud two"></div>
       <div class="cloud three"></div>
-
-      <!-- ISLAND 1 -->
 
       <div class="island" id="island1" onclick="openLevel(1)">
         <div class="island-label">نامه‌ای برای تو</div>
         <div class="island-bottom"></div>
         <div class="island-rock"></div>
         <div class="island-platform"></div>
-
+        <div class="tree left"><i></i></div>
+        <div class="tree right"><i></i></div>
         <div class="plant left"><i></i><i></i><i></i></div>
         <div class="plant right"><i></i><i></i><i></i></div>
-
-        <div class="island-light"></div>
+        <div class="lantern"><i></i></div>
         <div class="island-number">LEVEL 01</div>
       </div>
-
-      <!-- ISLAND 2 -->
 
       <div class="island locked" id="island2" onclick="openLevel(2)">
         <div class="island-label">قلب‌های گمشده</div>
         <div class="island-bottom"></div>
         <div class="island-rock"></div>
         <div class="island-platform"></div>
-
+        <div class="tree left"><i></i></div>
+        <div class="tree right"><i></i></div>
         <div class="plant left"><i></i><i></i><i></i></div>
         <div class="plant right"><i></i><i></i><i></i></div>
-
-        <div class="island-light"></div>
+        <div class="lantern"><i></i></div>
         <div class="island-number">LEVEL 02</div>
-        <div class="lock-icon"></div>
       </div>
-
-      <!-- ISLAND 3 -->
 
       <div class="island locked" id="island3" onclick="openLevel(3)">
         <div class="island-label">خاطرات ما</div>
         <div class="island-bottom"></div>
         <div class="island-rock"></div>
         <div class="island-platform"></div>
-
+        <div class="tree left"><i></i></div>
+        <div class="tree right"><i></i></div>
         <div class="plant left"><i></i><i></i><i></i></div>
         <div class="plant right"><i></i><i></i><i></i></div>
-
-        <div class="island-light"></div>
+        <div class="lantern"><i></i></div>
         <div class="island-number">LEVEL 03</div>
-        <div class="lock-icon"></div>
       </div>
-
-      <!-- ISLAND 4 -->
 
       <div class="island locked" id="island4" onclick="openLevel(4)">
         <div class="island-label">جایزه نهایی</div>
         <div class="island-bottom"></div>
         <div class="island-rock"></div>
         <div class="island-platform"></div>
-
+        <div class="tree left"><i></i></div>
+        <div class="tree right"><i></i></div>
         <div class="plant left"><i></i><i></i><i></i></div>
         <div class="plant right"><i></i><i></i><i></i></div>
-
-        <div class="island-light"></div>
+        <div class="lantern"><i></i></div>
         <div class="island-number">FINAL LEVEL</div>
-        <div class="lock-icon"></div>
       </div>
-
     </div>
 
-    <div class="world-hint">
-      برای ورود به هر جزیره، روی آن کلیک کن
-    </div>
-
+    <div class="world-hint">برای ورود به هر جزیره، روی آن کلیک کن</div>
   </section>
-
-  <!-- PANEL -->
 
   <div id="panel">
     <div class="panel-card">
-      <button class="close" onclick="closePanel()">×</button>
+      <button class="close" onclick="closePanel()" aria-label="بستن">×</button>
       <div id="panelContent"></div>
     </div>
   </div>
 
-  <!-- PHOTO VIEWER -->
-
   <div id="lightbox" onclick="closeLightbox()">
     <img id="largePhoto" src="" alt="خاطره">
   </div>
-
 </div>
 
 <div class="brand-signature">veloura</div>
 
 <script>
+const fa=n=>n.toLocaleString("fa-IR");
+const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>';
 
-/* =================================
-   PARTICLES
-================================= */
-
+/* ذرات */
 const space=document.getElementById("space");
-
-for(let i=0;i<32;i++){
+for(let i=0;i<36;i++){
   const p=document.createElement("div");
   p.className="particle";
   p.style.left=Math.random()*100+"%";
   p.style.top=(Math.random()*100+100)+"%";
-
   p.style.setProperty("--duration",(12+Math.random()*20)+"s");
   p.style.setProperty("--delay",(-Math.random()*25)+"s");
-
-  const size=2+Math.random()*2;
-  p.style.width=size+"px";
-  p.style.height=size+"px";
-
+  const size=2+Math.random()*2.2;
+  p.style.width=size+"px";p.style.height=size+"px";
   space.appendChild(p);
 }
 
-/* =================================
-   AMBIENT STARS
-================================= */
-
+/* ستاره‌ها */
 const canvas=document.getElementById("stars");
 const ctx=canvas.getContext("2d");
-
 let stars=[];
-let animationFrame;
-
 function resizeStars(){
   const ratio=Math.min(window.devicePixelRatio||1,2);
-
-  canvas.width=innerWidth*ratio;
-  canvas.height=innerHeight*ratio;
-
+  canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio;
   ctx.setTransform(ratio,0,0,ratio,0,0);
-
-  stars=Array.from({length:110},()=>({
-    x:Math.random()*innerWidth,
-    y:Math.random()*innerHeight,
-    r:Math.random()*1.3+.3,
-    a:Math.random()*6,
-    speed:Math.random()*.009+.002
+  stars=Array.from({length:120},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:Math.random()*1.3+.3,a:Math.random()*6,speed:Math.random()*.009+.002,
+    gold:Math.random()<.2
   }));
 }
-
 function drawStars(){
   ctx.clearRect(0,0,innerWidth,innerHeight);
-
   stars.forEach(s=>{
     s.a+=s.speed;
-
-    const opacity=.12+(Math.sin(s.a)+1)*.16;
-
-    ctx.beginPath();
-    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(216,239,221,${opacity})`;
+    const o=.12+(Math.sin(s.a)+1)*.17;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=s.gold?`rgba(247,230,179,${o})`:`rgba(216,239,221,${o})`;
     ctx.fill();
   });
-
-  animationFrame=requestAnimationFrame(drawStars);
+  requestAnimationFrame(drawStars);
 }
-
-resizeStars();
-drawStars();
-
+resizeStars();drawStars();
 addEventListener("resize",resizeStars);
 
-/* =================================
-   GAME STATE
-================================= */
+/* وضعیت بازی */
+let completed=[],soundOn=false,audioContext=null,foundHearts=0,letterTimer=null;
 
-let completed=[];
-let soundOn=false;
-let audioContext=null;
-let foundHearts=0;
-let letterTimer=null;
-
-function startGame(){
-  showScreen("world");
-  beep(440,.15);
-}
-
+function startGame(){showScreen("world");beep(440,.15)}
 function showScreen(id){
-  document.querySelectorAll(".screen").forEach(s=>{
-    s.classList.remove("active");
-  });
-
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
 
 function updateProgress(){
   const count=completed.length;
-
-  document.getElementById("progressText").textContent=count+" از ۴ مرحله";
+  document.getElementById("progressText").textContent=fa(count)+" از ۴ مرحله";
   document.getElementById("progressBar").style.width=(count/4*100)+"%";
-
   for(let i=1;i<=4;i++){
     const island=document.getElementById("island"+i);
-
-    island.classList.toggle("locked",i>count+1);
-
-    const oldLock=island.querySelector(".lock-icon");
-
-    if(i<=count+1 && oldLock){
-      oldLock.remove();
-    }
-
-    if(i>count+1 && !oldLock){
-      const lock=document.createElement("div");
-      lock.className="lock-icon";
+    const locked=i>count+1;
+    island.classList.toggle("locked",locked);
+    let lock=island.querySelector(".lock-icon");
+    if(!locked&&lock)lock.remove();
+    if(locked&&!lock){
+      lock=document.createElement("div");lock.className="lock-icon";lock.innerHTML=LOCK_SVG;
       island.appendChild(lock);
+    }
+    let badge=island.querySelector(".done-badge");
+    if(completed.includes(i)&&!badge){
+      badge=document.createElement("div");badge.className="done-badge";badge.innerHTML=CHECK_SVG;
+      island.appendChild(badge);
     }
   }
 }
 
 function finishLevel(level){
-  if(!completed.includes(level)){
-    completed.push(level);
-  }
-
+  if(!completed.includes(level))completed.push(level);
   completed.sort((a,b)=>a-b);
   updateProgress();
 }
 
 function openLevel(level){
-  if(level>completed.length+1){
-    beep(140,.15);
-    return;
-  }
-
-  if(level===1)levelOne();
-  else if(level===2)levelTwo();
-  else if(level===3)levelThree();
-  else if(level===4)levelFour();
+  if(level>completed.length+1){beep(140,.15);return}
+  [levelOne,levelTwo,levelThree,levelFour][level-1]();
 }
 
 function showPanel(html){
   document.getElementById("panelContent").innerHTML=html;
   document.getElementById("panel").classList.add("show");
 }
-
 function closePanel(){
   document.getElementById("panel").classList.remove("show");
-
-  if(letterTimer){
-    clearInterval(letterTimer);
-    letterTimer=null;
-  }
+  if(letterTimer){clearInterval(letterTimer);letterTimer=null}
 }
 
-/* =================================
-   LEVEL 1
-================================= */
-
+/* مرحله ۱ */
 function levelOne(){
   showPanel(`
     <div class="panel-level">LEVEL 01</div>
@@ -1465,50 +685,24 @@ function levelOne(){
     <div class="type-text" id="typeText"></div>
     <button class="small-btn" onclick="completeOne()">ادامه ماجراجویی</button>
   `);
-
   if(letterTimer)clearInterval(letterTimer);
-
-  const message=
-  "بعضی آدم‌ها بدون اینکه متوجه شوند، دنیای اطرافشان را قشنگ‌تر می‌کنند... تو برای من یکی از همان آدم‌هایی. این دنیا شاید فقط چندتا جزیره و ستاره داشته باشد، اما چیزی که آن را خاص می‌کند، حضور توست. این ماجراجویی را فقط برای تو ساختم. دوستت دارم.";
-
+  const message="بعضی آدم‌ها بدون اینکه متوجه شوند، دنیای اطرافشان را قشنگ‌تر می‌کنند... تو برای من یکی از همان آدم‌هایی. این دنیا شاید فقط چندتا جزیره و ستاره داشته باشد، اما چیزی که آن را خاص می‌کند، حضور توست. این ماجراجویی را فقط برای تو ساختم. دوستت دارم.";
   let i=0;
   const target=document.getElementById("typeText");
-
   letterTimer=setInterval(()=>{
-    if(!document.getElementById("panel").classList.contains("show")){
-      clearInterval(letterTimer);
-      letterTimer=null;
-      return;
-    }
-
-    target.textContent=message.slice(0,i);
-    i++;
-
-    if(i>message.length){
-      clearInterval(letterTimer);
-      letterTimer=null;
-    }
+    if(!document.getElementById("panel").classList.contains("show")){clearInterval(letterTimer);letterTimer=null;return}
+    target.textContent=message.slice(0,i);i++;
+    if(i>message.length){clearInterval(letterTimer);letterTimer=null}
   },45);
 }
-
 function completeOne(){
-  if(letterTimer){
-    clearInterval(letterTimer);
-    letterTimer=null;
-  }
-
-  finishLevel(1);
-  closePanel();
-  beep(600,.15);
+  if(letterTimer){clearInterval(letterTimer);letterTimer=null}
+  finishLevel(1);closePanel();beep(600,.15);
 }
 
-/* =================================
-   LEVEL 2
-================================= */
-
+/* مرحله ۲ */
 function levelTwo(){
   foundHearts=0;
-
   showPanel(`
     <div class="panel-level">LEVEL 02</div>
     <h2>قلب‌های گمشده</h2>
@@ -1517,252 +711,121 @@ function levelTwo(){
     <div class="heart-game" id="heartGame"></div>
     <button class="small-btn" id="heartNext" style="display:none" onclick="completeTwo()">مرحله بعدی</button>
   `);
-
   const area=document.getElementById("heartGame");
-
-  const positions=[
-    [12,18],
-    [72,20],
-    [45,68],
-    [83,73],
-    [25,77]
-  ];
-
-  positions.forEach((p,i)=>{
+  [[12,18],[72,20],[45,68],[83,73],[25,77]].forEach(p=>{
     const heart=document.createElement("button");
-
     heart.className="hidden-heart";
-    heart.style.left=p[0]+"%";
-    heart.style.top=p[1]+"%";
-
-    const shape=document.createElement("span");
-    shape.className="heart-shape";
-
-    heart.appendChild(shape);
+    heart.style.left=p[0]+"%";heart.style.top=p[1]+"%";
+    heart.innerHTML='<span class="heart-shape"></span>';
     heart.setAttribute("aria-label","قلب مخفی");
-
     heart.onclick=()=>{
       if(heart.classList.contains("found"))return;
-
-      heart.classList.add("found");
-      heart.style.pointerEvents="none";
-
+      heart.classList.add("found");heart.style.pointerEvents="none";
       foundHearts++;
-
-      document.getElementById("score").textContent=
-        "قلب‌های پیدا شده: "+foundHearts+" از ۵";
-
+      document.getElementById("score").textContent="قلب‌های پیدا شده: "+fa(foundHearts)+" از ۵";
       beep(550+foundHearts*80,.12);
-
       if(foundHearts===5){
         document.getElementById("heartNext").style.display="inline-block";
-        document.getElementById("score").textContent="همه قلب‌ها را پیدا کردی!";
+        document.getElementById("score").textContent="همه قلب‌ها را پیدا کردی! ✦";
       }
     };
-
     area.appendChild(heart);
   });
 }
+function completeTwo(){finishLevel(2);closePanel();beep(700,.15)}
 
-function completeTwo(){
-  finishLevel(2);
-  closePanel();
-  beep(700,.15);
-}
-
-/* =================================
-   LEVEL 3
-================================= */
-
+/* مرحله ۳ */
 function levelThree(){
+  const items=["اول","دوم","سوم","چهارم","پنجم","ششم"].map((n,i)=>`
+    <div class="gallery-item">
+      <span class="ph">0${i+1}</span>
+      <img src="./photos/photo${i+1}.jpg" onclick="openPhoto(this.src)" onerror="this.remove()" alt="خاطره ${n}">
+    </div>`).join("");
   showPanel(`
     <div class="panel-level">LEVEL 03</div>
     <h2>گوشه‌ای از خاطرات ما</h2>
     <p>هر عکس، یک خاطره و هر خاطره، یک دلیل برای لبخند...</p>
-
-    <div class="gallery">
-      <div class="gallery-item">
-        <img src="./photos/photo1.jpg" onclick="openPhoto(this.src)" alt="خاطره اول">
-      </div>
-
-      <div class="gallery-item">
-        <img src="./photos/photo2.jpg" onclick="openPhoto(this.src)" alt="خاطره دوم">
-      </div>
-
-      <div class="gallery-item">
-        <img src="./photos/photo3.jpg" onclick="openPhoto(this.src)" alt="خاطره سوم">
-      </div>
-
-      <div class="gallery-item">
-        <img src="./photos/photo4.jpg" onclick="openPhoto(this.src)" alt="خاطره چهارم">
-      </div>
-
-      <div class="gallery-item">
-        <img src="./photos/photo5.jpg" onclick="openPhoto(this.src)" alt="خاطره پنجم">
-      </div>
-
-      <div class="gallery-item">
-        <img src="./photos/photo6.jpg" onclick="openPhoto(this.src)" alt="خاطره ششم">
-      </div>
-    </div>
-
+    <div class="gallery">${items}</div>
     <button class="small-btn" onclick="completeThree()">این خاطره‌ها رو دیدم</button>
   `);
 }
-
 function openPhoto(src){
   document.getElementById("largePhoto").src=src;
   document.getElementById("lightbox").classList.add("show");
 }
+function closeLightbox(){document.getElementById("lightbox").classList.remove("show")}
+function completeThree(){finishLevel(3);closePanel();beep(750,.15)}
 
-function closeLightbox(){
-  document.getElementById("lightbox").classList.remove("show");
-}
-
-function completeThree(){
-  finishLevel(3);
-  closePanel();
-  beep(750,.15);
-}
-
-/* =================================
-   LEVEL 4
-================================= */
-
+/* مرحله ۴ */
 function levelFour(){
   showPanel(`
     <div class="panel-level">FINAL LEVEL</div>
     <h2>صندوق اسرار تو</h2>
     <p>تمام مرحله‌ها رو پشت سر گذاشتی. حالا روی صندوق کلیک کن...</p>
-
     <div class="chest" id="chest" onclick="openChest()">
       <div class="chest-rays"></div>
       <div class="chest-lid"></div>
       <div class="chest-body"></div>
       <div class="chest-lock"></div>
     </div>
-
     <div class="final-message" id="finalMessage">
       <h2>تو جایزه‌ی این دنیایی</h2>
-      <p>
-        شاید نتونم تمام زیبایی دنیا رو بهت هدیه بدم،
-        اما می‌تونم دنیایی بسازم که توی اون همیشه
-        خاص‌ترین آدم باشی.
-
-        <br><br>
-
-        ممنون که هستی. این دنیا برای تو ساخته شده.
-
-        <br><br>
-
-        دوستت دارم.
-      </p>
+      <p>شاید نتونم تمام زیبایی دنیا رو بهت هدیه بدم، اما می‌تونم دنیایی بسازم که توی اون همیشه خاص‌ترین آدم باشی.<br><br>ممنون که هستی. این دنیا برای تو ساخته شده.<br><br>دوستت دارم.</p>
     </div>
   `);
 }
-
 function openChest(){
   const chest=document.getElementById("chest");
-
   if(chest.classList.contains("opened"))return;
-
   chest.classList.add("opened");
+  for(let i=0;i<14;i++){
+    const s=document.createElement("span");
+    s.className="spark";s.textContent=["✦","✧","♡"][i%3];
+    s.style.left="50%";s.style.top="40%";
+    s.style.setProperty("--sx",(Math.random()*160-80)+"px");
+    s.style.setProperty("--sy",(-40-Math.random()*110)+"px");
+    s.style.animationDelay=(Math.random()*.3)+"s";
+    chest.appendChild(s);
+    setTimeout(()=>s.remove(),1800);
+  }
   document.getElementById("finalMessage").classList.add("show");
-
-  finishLevel(4);
-  beep(880,.35);
+  finishLevel(4);beep(880,.35);
 }
 
-/* =================================
-   SOUND
-================================= */
-
+/* صدا */
 function beep(freq,duration){
   if(!soundOn)return;
-
   try{
-    audioContext=audioContext||
-      new (window.AudioContext||window.webkitAudioContext)();
-
-    if(audioContext.state==="suspended"){
-      audioContext.resume();
-    }
-
-    const osc=audioContext.createOscillator();
-    const gain=audioContext.createGain();
-
-    osc.frequency.value=freq;
-    osc.type="sine";
-
+    audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioContext.state==="suspended")audioContext.resume();
+    const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+    osc.frequency.value=freq;osc.type="sine";
     gain.gain.setValueAtTime(.045,audioContext.currentTime);
-
-    gain.gain.exponentialRampToValueAtTime(
-      .001,
-      audioContext.currentTime+duration
-    );
-
-    osc.connect(gain);
-    gain.connect(audioContext.destination);
-
-    osc.start();
-    osc.stop(audioContext.currentTime+duration);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+    osc.connect(gain);gain.connect(audioContext.destination);
+    osc.start();osc.stop(audioContext.currentTime+duration);
   }catch(e){}
 }
-
 function toggleSound(){
   soundOn=!soundOn;
-
-  document.getElementById("sound").textContent=
-    soundOn?"♫ صدا: روشن":"♫ صدا: خاموش";
-
+  const b=document.getElementById("sound");
+  b.textContent=soundOn?"♫ صدا: روشن":"♫ صدا: خاموش";
+  b.classList.toggle("on",soundOn);
   if(soundOn)beep(550,.15);
 }
 
-/* =================================
-   CAMERA MOVEMENT
-================================= */
-
+/* دوربین */
 const scene=document.getElementById("scene");
-
-function moveCamera(x,y){
-  if(innerWidth<700)return;
-
-  const rx=(y/innerHeight-.5)*-5;
-  const ry=(x/innerWidth-.5)*6;
-
-  scene.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
-}
-
 addEventListener("mousemove",e=>{
-  moveCamera(e.clientX,e.clientY);
+  if(innerWidth<700)return;
+  const rx=(e.clientY/innerHeight-.5)*-5,ry=(e.clientX/innerWidth-.5)*6;
+  scene.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
 });
 
-/* =================================
-   ESCAPE
-================================= */
-
-addEventListener("keydown",e=>{
-  if(e.key==="Escape"){
-    closeLightbox();
-    closePanel();
-  }
-});
-
-/* CLOSE ON BACKDROP */
-
-document.getElementById("panel").addEventListener("click",e=>{
-  if(e.target.id==="panel"){
-    closePanel();
-  }
-});
-
-/* =================================
-   INITIALIZE
-================================= */
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeLightbox();closePanel()}});
+document.getElementById("panel").addEventListener("click",e=>{if(e.target.id==="panel")closePanel()});
 
 updateProgress();
-
 </script>
-
 </body>
 </html>
